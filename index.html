@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050916">
+<title>网页</title>
+<meta name="apple-mobile-web-app-title" content="网页">
+<meta name="application-name" content="网页">
+<meta property="og:title" content="网页">
+<meta name="robots" content="noindex,nosnippet,noimageindex">
+<meta name="description" content="有一份小小的心意，想让你打开看看。">
+<meta property="og:site_name" content="网页">
+<meta property="og:type" content="website">
+<meta property="og:description" content="有一份小小的心意，想让你打开看看。">
+<meta property="og:image" content="https://shu0412.github.io/paper-7v4m/card.png">
+<meta property="og:image:width" content="480">
+<meta property="og:image:height" content="480">
+<meta property="og:image:alt" content="信封">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="网页">
+<meta name="twitter:image" content="https://shu0412.github.io/paper-7v4m/card.png">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="card.png">
+<link rel="apple-touch-icon" href="card.png">
+<style>
+:root{color-scheme:dark;--gold:#ffe6b3;--edge:rgba(251,211,140,.44);--ink:#070a19}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body,main{width:100%;height:100%;margin:0;overflow:hidden;background:var(--ink);color:var(--gold)}
+body,button{font-family:"Kaiti SC",STKaiti,KaiTi,"Songti SC","Noto Serif CJK SC",serif}
+body{position:fixed;inset:0;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+main{position:relative;isolation:isolate;touch-action:none;cursor:grab}
+main:active{cursor:grabbing}
+canvas,.world{pointer-events:none;position:absolute;width:100%;height:100%;inset:0}
+.world{background:#05091a;background-size:100% 100%}
+@media(min-aspect-ratio:11/10){.world{background:#05091a}}
+.world:after{content:"";position:absolute;inset:0;background:linear-gradient(#02051320,transparent 42%,#1009220c 80%,#01051788),radial-gradient(ellipse at 50% 43%,transparent 35%,#04051635)}
+button{margin:0;appearance:none;color:inherit;border:none;background:transparent;cursor:pointer;padding:0;touch-action:manipulation;transition:opacity .55s,background .35s,transform .35s}
+button:focus-visible{outline:1px solid #ffdf92;outline-offset:4px}
+[hidden]{display:none!important}
+#music{position:absolute;right:max(19px,env(safe-area-inset-right));top:max(19px,env(safe-area-inset-top));height:43px;width:43px;border:1px solid var(--edge);background:#090e2350;border-radius:50%;display:flex;align-items:center;justify-content:center}
+#music:hover,#music:focus-visible{background:#422b27a1;transform:scale(1.08)}
+#music svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.45}
+#music[aria-pressed=true] .slash{display:none}
+#music[aria-pressed=true]{box-shadow:0 0 14px #f8b95023,inset 0 0 12px #edb46718}
+#star{position:absolute;transform:translate(-50%,-50%);border-radius:50%;touch-action:none}
+#cue{position:absolute;left:50%;transform:translateX(-50%);bottom:max(calc(env(safe-area-inset-bottom) + 10px),5.4%);display:flex;align-items:center;flex-direction:column;justify-content:center;gap:9px;max-width:100%;height:auto;min-height:45px;white-space:nowrap;text-shadow:0 0 10px #eebd7680,0 2px 4px #060615}
+#cta{font-size:clamp(16px,2.05vh,22px);letter-spacing:.15em;display:flex;align-items:center;gap:12px}
+#cta:before,#cta:after{content:"";width:clamp(20px,8vw,66px);height:1px;background:linear-gradient(90deg,transparent,#eec581aa)}
+#cta:after{transform:rotate(180deg)}
+#cue:hover{color:#fffbdf}
+#clue{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:clamp(11px,1.38vh,14px);font-weight:400;letter-spacing:.14em;color:#e3e1ebc9}
+#reader{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(max-height:540px){#cue{gap:2px;bottom:max(6px,env(safe-area-inset-bottom))}#cta{font-size:14px}#clue{font-size:10px}#music{top:12px;right:12px;height:38px;width:38px}}
+#welcome{position:fixed;inset:0;display:grid;place-items:center;background:#080e21;z-index:8;pointer-events:none;transition:opacity .45s}
+#welcome img{width:98px;height:98px;border-radius:24px;animation:breath 1.2s infinite alternate}
+@keyframes breath{from{opacity:.58}to{opacity:1}}
+#stage:not([data-state])>button{visibility:hidden}
+</style></head>
+<body>
+<div id="welcome"><img src="card.png" width="96" height="96" alt="信封"></div>
+<main id="stage" aria-label="网页">
+<div class="world"></div>
+<canvas id="base" aria-hidden="true"></canvas><canvas id="glow" aria-hidden="true"></canvas><canvas id="front" aria-hidden="true"></canvas>
+<button id="star" aria-label="轻点星星"></button>
+<button id="cue"><span id="cta">轻点星星</span><span id="clue">轻触或滑动</span></button>
+<button id="music" aria-label="打开音乐" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 16.5V5l11-2v11.5M9 8.6l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/><path class="slash" d="M3 3l18 18" style="stroke-width:1.7;filter:drop-shadow(0 1px 1px #0a1025)"/></svg></button>
+<p id="reader" aria-live="polite"></p>
+</main>
+<audio id="song" preload="metadata" loop playsinline webkit-playsinline src="s.mp3"></audio>
+<script src="page.js" defer></script>
+</body></html>
