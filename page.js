@@ -749,7 +749,7 @@ function tick(now){
 }
 
 async function openPage(){
- const v=new URLSearchParams(location.search).get('v');
+ const v=(location.hash.match(/^#([0-9a-f]{32})(?:[?&#].*)?$/)||[])[1];
  if(!v||!/^[0-9a-f]{32}$/.test(v)){
    const label=document.createElement('span');
    label.style.cssText='position:absolute;top:calc(50% + 68px);font-size:16px;letter-spacing:.12em';
